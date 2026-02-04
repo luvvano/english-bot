@@ -53,6 +53,12 @@ func main() {
 	bot.Handle("/progress", h.Progress)
 	bot.Handle("/subscribe", h.Subscribe)
 	
+	// Reply keyboard handlers
+	bot.Handle("📚 Courses", h.Courses)
+	bot.Handle("📊 My Progress", h.Progress)
+	bot.Handle("⭐ Premium", h.Subscribe)
+	bot.Handle("❓ Help", h.Help)
+	
 	// Callback handlers
 	bot.Handle(tele.OnCallback, h.OnCallback)
 	
