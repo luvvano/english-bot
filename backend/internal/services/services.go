@@ -2,24 +2,29 @@ package services
 
 // Services holds all service instances
 type Services struct {
-	DB       *DB
-	Chains   *ChainService
-	Lessons  *LessonService
-	Tests    *TestService
-	Users    *UserService
-	Admins   *AdminService
-	Upload   *UploadService
+	DB        *DB
+	Chains    *ChainService
+	Lessons   *LessonService
+	Tests     *TestService
+	Questions *QuestionService
+	Users     *UserService
+	Admins    *AdminService
+	Upload    *UploadService
 }
 
 func NewServices(db *DB) *Services {
+	// Initialize JWT
+	InitJWT("")
+
 	return &Services{
-		DB:       db,
-		Chains:   NewChainService(db),
-		Lessons:  NewLessonService(db),
-		Tests:    NewTestService(db),
-		Users:    NewUserService(db),
-		Admins:   NewAdminService(db),
-		Upload:   NewUploadService(),
+		DB:        db,
+		Chains:    NewChainService(db),
+		Lessons:   NewLessonService(db),
+		Tests:     NewTestService(db),
+		Questions: NewQuestionService(db),
+		Users:     NewUserService(db),
+		Admins:    NewAdminService(db),
+		Upload:    NewUploadService(),
 	}
 }
 

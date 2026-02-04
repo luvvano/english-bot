@@ -73,6 +73,9 @@ func main() {
 		r.Group(func(r chi.Router) {
 			r.Use(h.Auth.Middleware)
 
+			// Auth
+			r.Get("/auth/me", h.Auth.Me)
+
 			// Chains
 			r.Get("/chains", h.Chains.List)
 			r.Post("/chains", h.Chains.Create)
@@ -97,6 +100,7 @@ func main() {
 			// Questions
 			r.Get("/tests/{testId}/questions", h.Questions.List)
 			r.Post("/tests/{testId}/questions", h.Questions.Create)
+			r.Put("/tests/{testId}/questions/reorder", h.Questions.Reorder)
 			r.Put("/questions/{id}", h.Questions.Update)
 			r.Delete("/questions/{id}", h.Questions.Delete)
 
